@@ -79,6 +79,9 @@ else ifeq ($(ENV), sosx1)
   # EMU = ~/emu/X1/X1.exe
   EMU = @echo "S-OS emulator not configured. Set EMU variable" \#
   DISK_IMAGE = images/SOSPROG.D88
+else ifeq ($(ENV), sosmz2500)
+  EMU = @echo "S-OS emulator not configured. Set EMU variable" \#
+  DISK_IMAGE = $(dir $(TARGET))SOSPROG.D88
 else ifeq ($(ENV), msxrom)
   # EMU = /Applications/openMSX.app/Contents/MacOS/openmsx
   EMU = @echo "MSX emulator not configured. Set EMU variable" \#
@@ -147,7 +150,7 @@ else ifeq ($(ENV), msxrom)
 # MSX ROM: カートリッジとして実行
 run: $(OUTPROG)
 	$(EMU) $(EMUOPT) $(DISK_IMAGE)
-else ifeq ($(ENV),$(filter $(ENV),sos sosx1))
+else ifeq ($(ENV),$(filter $(ENV),sos sosx1 sosmz2500))
 # S-OS: HuDiskでD88イメージに格納
 run: $(IMGPROG)
 	$(HUDISK) -d $(DISK_IMAGE) PROG.bin
