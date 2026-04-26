@@ -3,14 +3,12 @@
 
 ; @name MAGICBASE
 ; @lib MAGIC
-;
 
 B_ENT:
-	LD	IX,(POINTER)	; POINTER -> XC200
+	LD	IX,(POINTER)
 MAGICENTRY:
 ENT:
 	JR	MAIN
-;
 LINE_SIDE:
 	db    0
 	db  01h
@@ -46,24 +44,23 @@ MAIN:
 	LD	H,(HL)
 	LD	L,A
 	JP	(HL)
-;
-JMPTBL:					; XB02E -> JMPTBL
-	dw JPTBL_LINE		; B04E
-	dw JPTBL_SPLINE		; B078
-	dw JPTBL_BOX		; B084
-	dw JPTBL_TRIANGLE	; B0F2
-	dw JPTBL_BOXFULL	; B101
-	dw JPTBL_CIRCLE		; B10D
-	dw JPTBL_WINDOW		; B14E
-	dw JPTBL_MODE		; B123
-	dw JPTBL_POINT		; B13C
-	dw JPTBL_CLS		; B15D
-	dw JPTBL_PALETTE	; B160
-	dw JPTBL_PARA		; B16A
-	dw JPTBL_DATA		; B184
-	dw JPTBL_TRANS		; B1B6
-	dw JPTBL_DISP		; B1B9
-	dw JPTBL_DONE		; B1BC
+JMPTBL:
+	dw JPTBL_LINE
+	dw JPTBL_SPLINE
+	dw JPTBL_BOX
+	dw JPTBL_TRIANGLE
+	dw JPTBL_BOXFULL
+	dw JPTBL_CIRCLE
+	dw JPTBL_WINDOW
+	dw JPTBL_MODE
+	dw JPTBL_POINT
+	dw JPTBL_CLS
+	dw JPTBL_PALETTE
+	dw JPTBL_PARA
+	dw JPTBL_DATA
+	dw JPTBL_TRANS
+	dw JPTBL_DISP
+	dw JPTBL_DONE
 
 JPTBL_LINE:
 	LD	A,(IX+0)
@@ -72,84 +69,79 @@ JPTBL_LINE:
 	CALL	XB1BE
 	POP	AF
 	DEC	A
-	JP	Z,PSET			; XB8A8 -> PSET
+	JP	Z,PSET
 sB05C:
 	PUSH	AF
 	CALL	XB1BE
-	LD	HL,(X1)			; XC228 -> X1
+	LD	HL,(X1)
 	PUSH	HL
-	LD	HL,(Y1)			; XC22A -> Y1
+	LD	HL,(Y1)
 	PUSH	HL
-	CALL	CLIPLINE	; XB706 -> CLIPLINE
+	CALL	CLIPLINE
 	POP	HL
-	LD	(Y1),HL			; XC22A -> Y1
+	LD	(Y1),HL
 	POP	HL
-	LD	(X1),HL			; XC228 -> X1
+	LD	(X1),HL
 	POP	AF
 	DEC	A
 	JR	NZ,sB05C
 	RET
-;
 JPTBL_SPLINE:
 	CALL	XB1BE
 	CALL	XB1BE
 	CALL	XB1BE
-	JP	SPLINE				; XC014 -> SPLINE
-;
+	JP	SPLINE
 JPTBL_BOX:
 	PUSH	IX
 	POP	HL
-	LD	DE,WORK				; XC28C -> WORK
-	LD	BC,08h				; X0008
+	LD	DE,WORK
+	LD	BC,08h
 	LDIR
 	PUSH	HL
 	POP	IX
-	LD	HL,(WORK)			; XC28C -> WORK
-	LD	(X1),HL				; XC228 -> X1
-	LD	(X2),HL				; XC22C -> X2
-	LD	HL,(WORK+2)			; XC28E -> WORK+2
-	LD	(Y1),HL				; XC22A -> Y1
-	LD	HL,(WORK+6)			; XC292 -> WORK+6
-	LD	(Y2),HL				; XC22E -> Y2
-	CALL	CLIPLINE		; XB706 -> CLIPLINE
-	LD	HL,(WORK+4)			; XC290 -> WORK+4
-	LD	(X1),HL				; XC228 -> X1
-	LD	(X2),HL				; XC22C -> X2
-	LD	HL,(WORK+2)			; XC28E -> WORK+2
-	LD	(Y1),HL				; XC22A -> Y1
-	LD	HL,(WORK+6)			; XC292 -> WORK+6
-	LD	(Y2),HL				; XC22E -> Y2
-	CALL	CLIPLINE		; XB706 -> CLIPLINE
-	LD	HL,(WORK+2)			; XC28E -> WORK+2
-	LD	(Y1),HL				; XC22A -> Y1
-	LD	(Y2),HL				; XC22E -> Y2
-	LD	HL,(WORK)			; XC28C -> WORK
-	LD	(X1),HL				; XC228 -> X1
-	LD	HL,(WORK+4)			; XC290 -> WORK+4
-	LD	(X2),HL				; XC22C -> X2
-	CALL	CLIPLINE		; XB706 -> CLIPLINE
-	LD	HL,(WORK+6)			; XC292 -> WORK+6
-	LD	(Y1),HL				; XC22A -> Y1
-	LD	(Y2),HL				; XC22E -> Y2
-	LD	HL,(WORK)			; XC28C -> WORK
-	LD	(X1),HL				; XC228 -> X1
-	LD	HL,(WORK+4)			; XC290 -> WORK+4
-	LD	(X2),HL				; XC22C -> X2
-	JP	CLIPLINE			; XB706 -> CLIPLINE
-;
+	LD	HL,(WORK)
+	LD	(X1),HL
+	LD	(X2),HL
+	LD	HL,(WORK+2)
+	LD	(Y1),HL
+	LD	HL,(WORK+6)
+	LD	(Y2),HL
+	CALL	CLIPLINE
+	LD	HL,(WORK+4)
+	LD	(X1),HL
+	LD	(X2),HL
+	LD	HL,(WORK+2)
+	LD	(Y1),HL
+	LD	HL,(WORK+6)
+	LD	(Y2),HL
+	CALL	CLIPLINE
+	LD	HL,(WORK+2)
+	LD	(Y1),HL
+	LD	(Y2),HL
+	LD	HL,(WORK)
+	LD	(X1),HL
+	LD	HL,(WORK+4)
+	LD	(X2),HL
+	CALL	CLIPLINE
+	LD	HL,(WORK+6)
+	LD	(Y1),HL
+	LD	(Y2),HL
+	LD	HL,(WORK)
+	LD	(X1),HL
+	LD	HL,(WORK+4)
+	LD	(X2),HL
+	JP	CLIPLINE
 JPTBL_TRIANGLE:
 	CALL	XB1E8
 	CALL	XB1BE
 	CALL	XB1BE
 	CALL	XB1BE
-	JP	TRIANGLE			; XBCA4 -> TRIANGLE
-;
+	JP	TRIANGLE
 JPTBL_BOXFULL:
 	CALL	XB1E8
 	CALL	XB1BE
 	CALL	XB1BE
-	JP	BOX_FULL			; XBE75 -> BOX_FULL
-;
+	JP	BOX_FULL
 JPTBL_CIRCLE:
 	CALL	XB1E8
 	CALL	XB1BE
@@ -157,59 +149,52 @@ JPTBL_CIRCLE:
 	LD	H,(IX+1)
 	INC	IX
 	INC	IX
-	LD	(X2),HL			; XC22C -> X2
-	JP	CIRCLE_FULL		; XBEEC -> CIRCLE_FULL
-;
+	LD	(X2),HL
+	JP	CIRCLE_FULL
 JPTBL_MODE:
 	LD	A,(IX+0)
 	INC	IX
-	LD	(XMODE),A		; XC257 -> XMODE
+	LD	(XMODE),A
 	LD	A,(IX+0)
 	INC	IX
 sB130:	CP	0AH
 	JR	C,sB138
 	SUB	0AH
 	JR	sB130
-;
-sB138:	LD	(PLANE),A 	; XC256 -> PLANE
+sB138:	LD	(PLANE),A
 	RET
-;
 JPTBL_POINT:
 	CALL	XB1BE
-	LD	DE,(X1)			; XC228 -> X1
-	LD	BC,(Y1)			; XC22A -> Y1
-	CALL	POINT		; XBBFF -> POINT
-	LD	(PDATA),A		; XC202 -> PDATA
+	LD	DE,(X1)
+	LD	BC,(Y1)
+	CALL	POINT
+	LD	(PDATA),A
 	RET
-;
 JPTBL_WINDOW:
 	PUSH	IX
 	POP	HL
-	LD	DE,MINX			; XC215 -> MINX
-	LD	BC,08h			; X0008
+	LD	DE,MINX
+	LD	BC,08h
 	LDIR
 	PUSH	HL
 	POP	IX
 	RET
-;
 JPTBL_CLS:
-	JP	CLS				; XB1F7
-;
+	JP	CLS
 JPTBL_PALETTE:
 	PUSH	IX
 	POP	HL
-	CALL	PALSET		; XB27E -> PALSET
+	CALL	PALSET
 	PUSH	HL
 	POP	IX
 	RET
-;
 JPTBL_PARA:
 	LD	A,(IX+0)
 	AND	0FH
 	ADD	A,A
 	LD	L,A
 	LD	H,0
-	LD	DE,CX		; CX -> XC203
+	LD	DE,CX
 	ADD	HL,DE
 	EX	DE,HL
 	PUSH	IX
@@ -220,14 +205,13 @@ JPTBL_PARA:
 	PUSH	HL
 	POP	IX
 	RET
-;
 JPTBL_DATA:
 	LD	A,(IX+0)
 	INC	IX
-	LD	(PCT),A				; XC6B4 -> PCT
+	LD	(PCT),A
 	PUSH	IX
 	POP	HL
-	LD	DE,OBJ_BUF			; XC6B6 -> OBJ_BUF
+	LD	DE,OBJ_BUF
 
 sB192:
 	LDI
@@ -240,8 +224,8 @@ sB192:
 	JP	NZ,sB192
 	LD	A,(HL)
 	INC	HL
-	LD	(LCT),A				; XC6B5 -> LCT
-	LD	DE,LINE_BUF			; XCCB6 -> LINE_BUF
+	LD	(LCT),A
+	LD	DE,LINE_BUF
 sB1AA:
 	LDI
 	LDI
@@ -250,29 +234,25 @@ sB1AA:
 	PUSH	HL
 	POP	IX
 	RET
-;
 JPTBL_TRANS:
-	JP	PERSPECTIV		; XB4EA -> PERSPECTIV
-;
+	JP	PERSPECTIV
 JPTBL_DISP:
-	JP	DISP_FLAME		; XBFCC - > DISP_FLAME
-;
+	JP	DISP_FLAME
 JPTBL_DONE:
 	POP	HL
 	RET
-;
 XB1BE:
-	LD	HL,(X2)				; XC22C -> X2
-	LD	(X3),HL				; XC230 -> X3
-	LD	HL,(Y2)				; XC22E -> Y2
-	LD	(Y3),HL				; XC232 -> Y3
-	LD	HL,(X1)				; XC228 -> X1
-	LD	(X2),HL				; XC22C -> X2
-	LD	HL,(Y1)				; XC22A -> Y1
-	LD	(Y2),HL				; XC22E -> Y2
+	LD	HL,(X2)
+	LD	(X3),HL
+	LD	HL,(Y2)
+	LD	(Y3),HL
+	LD	HL,(X1)
+	LD	(X2),HL
+	LD	HL,(Y1)
+	LD	(Y2),HL
 	PUSH	IX
 	POP	HL
-	LD	DE,X1				; XC228 -> X1
+	LD	DE,X1
 	LDI
 	LDI
 	LDI
@@ -280,20 +260,18 @@ XB1BE:
 	PUSH	HL
 	POP	IX
 	RET
-;
 XB1E8:
 	PUSH	IX
 	POP	HL
-	LD	DE,MASKS		; XC25A -> MASKS
-	LD	BC,04h			; X0004
+	LD	DE,MASKS
+	LD	BC,04h
 	LDIR
 	PUSH	HL
 	POP	IX
 	RET
-;
-CLS:					; XB1F7: -> CLS
-	LD	HL,(MINX)		; XC215 -> MINX
-	LD	DE,(MAXX)		; XC219 -> MAXX
+CLS:
+	LD	HL,(MINX)
+	LD	DE,(MAXX)
 	LD	A,L
 	AND	0F8H
 	OR	H
@@ -311,10 +289,10 @@ CLS:					; XB1F7: -> CLS
 	SRL	A
 	SRL	A
 	INC	A
-	LD	(sB232+1),A		; XB233 -> sB232+1
+	LD	(sB232+1),A
 	LD	E,H
-	LD	HL,(MINY)		; XC217 -> MINY
-	LD	A,(MAXY)		; XC21B -> MAXY
+	LD	HL,(MINY)
+	LD	A,(MAXY)
 	SUB	L
 	LD	D,A
 	INC	D
@@ -331,7 +309,7 @@ CLS:					; XB1F7: -> CLS
 	LD	C,E
 	LD	B,0C0H
 	ADD	HL,BC
-	CALL	VRAM_ON		; XB251 -> VRAM_ON
+	CALL	VRAM_ON
 sB232:
 	LD	E,0
 	XOR	A
@@ -355,27 +333,25 @@ sB237:
 	INC	H
 sB24A:	DEC	D
 	JP	NZ,sB232
-	JP	VRAM_OFF			; XB270 -> VRAM_OFF
-;
-VRAM_ON:					; XB251 -> VRAM_ON
+	JP	VRAM_OFF
+VRAM_ON:
 	DI
 	LD	A,6
 	OUT	(0B4H),A
 	IN	A,(0B5H)
-	LD	(sB274+1),A			; XB275 -> sB274+1
+	LD	(sB274+1),A
 	IN	A,(0B5H)
-	LD	(sB278+1),A			; XB279 -> sB278+1
+	LD	(sB278+1),A
 	LD	A,6
 	OUT	(0B4H),A
-	LD	A,(PLANE)		 	; XC256 -> PLANE
+	LD	A,(PLANE)
 	ADD	A,A
 	ADD	A,20H
 	OUT	(0B5H),A
 	INC	A
 	OUT	(0B5H),A
 	RET
-;
-VRAM_OFF:					; XB270 -> VRAM_OFF
+VRAM_OFF:
 	LD	A,6
 	OUT	(0B4H),A
 sB274:
@@ -386,8 +362,7 @@ sB278:
 	OUT	(0B5H),A
 	EI
 	RET
-;
-PALSET:						; XB27E -> PALSET
+PALSET:
 	PUSH	HL
 	LD	A,90H
 	RST	18H
@@ -395,8 +370,8 @@ PALSET:						; XB27E -> PALSET
 	POP	HL
 	LD	A,7
 	OUT	(0F6H),A
-	LD	DE,PALET			; XC21E -> PALET
-	LD	BC,0800h			;X0800
+	LD	DE,PALET
+	LD	BC,0800h
 sB28E:
 	LD	A,C
 	ADD	A,80H
@@ -408,9 +383,6 @@ sB28E:
 	NOP
 	NOP
 	NOP
-;
-;	ORG	0B29AH
-;
 	OR	A
 	JR	Z,sB29F
 	ADD	A,8
@@ -419,14 +391,13 @@ sB29F:
 	INC	C
 	DJNZ	sB28E
 	RET
-;
 	LD	A,H
 	OR	L
 	RET	Z
 	LD	A,1
 	BIT	7,H
 	RET	Z
-NEG_HL:						; XB2AD -> NEG_HL
+NEG_HL:
 	LD	A,H
 	CPL
 	LD	H,A
@@ -436,8 +407,7 @@ NEG_HL:						; XB2AD -> NEG_HL
 	INC	HL
 	LD	A,0FFH
 	RET
-;
-XDIV:						; XB2B7: -> XDIV
+XDIV:
 	LD	A,H
 	OR	L
 	RET	Z
@@ -445,11 +415,10 @@ XDIV:						; XB2B7: -> XDIV
 	OR	E
 	JR	NZ,sB2C6
 	BIT	7,H
-	LD	HL,7FFFh			; X7FFF
+	LD	HL,7FFFh
 	RET	Z
 	INC	HL
 	RET
-;
 sB2C6:
 	LD	A,H
 	XOR	D
@@ -550,7 +519,6 @@ sB31D:
 	LD	L,A
 	INC	HL
 	RET
-;
 	LD	A,H
 	OR	L
 	RET	Z
@@ -561,11 +529,9 @@ sB31D:
 	JR	NZ,sB33B
 	LD	HL,7FFFh
 	RET
-;
 sB33B:
 	LD	HL,8000h
 	RET
-;
 sB33F:
 	LD	A,H
 	XOR	D
@@ -715,8 +681,7 @@ sB3C8:	RLA
 	LD	L,A
 	INC	HL
 	RET
-;
-MUL:		; MUL -> XB3D6
+MUL:
 	LD	A,H
 	OR	L
 	JR	Z,sB3DE
@@ -728,7 +693,6 @@ sB3DE:	LD	H,A
 	LD	D,A
 	LD	E,A
 	RET
-;
 sB3E3:
 	LD	A,H
 	XOR	D
@@ -755,7 +719,7 @@ sB3F1:
 sB3FC:
 	LD	A,H
 	LD	C,L
-	LD	HL,0			;X0000
+	LD	HL,0
 	SRL	A
 	RR	C
 	JR	NC,sB409
@@ -888,12 +852,11 @@ sB495:
 	RET	NZ
 	INC	HL
 	RET
-;
-COSHL:     			; COSHL -> XB4AC
-	LD	DE,05Ah		; X005A
+COSHL:
+	LD	DE,05Ah
 	ADD	HL,DE
-SINHL:				; SINHL -> XB4B0
-	LD	DE,0168h	; X0168
+SINHL:
+	LD	DE,0168h
 
 sB4B3:
 	OR	A
@@ -905,7 +868,7 @@ sB4B9:
 	BIT	7,H
 	JR	NZ,sB4B9
 	LD	C,0
-	LD	DE, 0B4h		;X00B4
+	LD	DE, 0B4h
 	OR	A
 	SBC	HL,DE
 	JP	P,sB4CB
@@ -913,146 +876,145 @@ sB4B9:
 	ADD	HL,DE
 
 sB4CB:
-	LD	DE,05Ah			;X005A
+	LD	DE,05Ah
 	OR	A
 	SBC	HL,DE
 	ADD	HL,DE
 	JP	M,sB4DC
 	EX	DE,HL
-	LD	HL, 0B4h ;		X00B4
+	LD	HL, 0B4h
 	OR	A
 	SBC	HL,DE
 
 sB4DC:
 	ADD	HL,HL
-	LD	DE,SIN_TABLE	; XB9C6 -> SIN_TABLE
+	LD	DE,SIN_TABLE
 	ADD	HL,DE
 	LD	A,(HL)
 	INC	HL
 	LD	H,(HL)
 	LD	L,A
 	DEC	C
-	JP	NZ,NEG_HL		; XB2AD -> NEG_HL
+	JP	NZ,NEG_HL
 	RET
-;
-PERSPECTIV:    			; XB4EA -> PERSPECTIV:
-	LD	A,(PCT)			; XC6B4 -> PCT
+PERSPECTIV:
+	LD	A,(PCT)
 	OR	A
 	RET	Z
-	LD	HL,(MINX)		; XC215 -> MINX
-	LD	DE,(MAXX)		; XC219 -> MAXX
+	LD	HL,(MINX)
+	LD	DE,(MAXX)
 	ADD	HL,DE
 	SRL	H
 	RR	L
-	LD	(sB6DE+1),HL	; XB6DF -> sB6DE+1
-	LD	HL,(MINY)		; XC217 -> MINY
+	LD	(sB6DE+1),HL
+	LD	HL,(MINY)
 	LD	H,0
-	LD	DE,(MAXY)		; XC21B -> MAXY
+	LD	DE,(MAXY)
 	LD	D,H
 	ADD	HL,DE
 	SRL	H
 	RR	L
-	LD	(sB6EF+1),HL	; XB6F0 -> sB6EF+1
-	LD	HL,(HEAD)		; HEAD -> XC20F
-	CALL	COSHL		; COSHL -> XB4AC
-	LD	(COSH),HL		; XC23A -> COSH
-	LD	HL,(HEAD)		; XC20F -> HEAD
-	CALL	SINHL		; SINHL -> XB4B0
-	LD	(SINH),HL		; XC23C -> SINH
-	LD	HL,(PITCH)		; XC211 -> PITCH
-	CALL	COSHL		; COSHL -> XB4AC
-	LD	(COSP),HL		; COSP -> XC23E
-	LD	HL,(PITCH)		; XC211 -> PITCH
-	CALL	SINHL		; SINHL -> XB4B0
-	LD	(SINP),HL		; SINP -> XC240
-	LD	HL,(BANK)		; XC213 -> BANK
-	CALL	COSHL		; COSHL -> XB4AC
-	LD	(COSB),HL		; COSB -> XC242
-	LD	HL,(BANK)		; XC213 -> BANK
-	CALL	SINHL		; SINHL -> XB4B0
-	LD	(SINB),HL		; SINB -> XC244
-	LD	HL,(COSH)		; XC23A -> COSH
-	LD	DE,(COSB)		; COSB -> XC242
-	CALL	MUL			; MUL -> XB3D6
+	LD	(sB6EF+1),HL
+	LD	HL,(HEAD)
+	CALL	COSHL
+	LD	(COSH),HL
+	LD	HL,(HEAD)
+	CALL	SINHL
+	LD	(SINH),HL
+	LD	HL,(PITCH)
+	CALL	COSHL
+	LD	(COSP),HL
+	LD	HL,(PITCH)
+	CALL	SINHL
+	LD	(SINP),HL
+	LD	HL,(BANK)
+	CALL	COSHL
+	LD	(COSB),HL
+	LD	HL,(BANK)
+	CALL	SINHL
+	LD	(SINB),HL
+	LD	HL,(COSH)
+	LD	DE,(COSB)
+	CALL	MUL
 	PUSH	HL
-	LD	HL,(SINH)		; XC23C -> SINH
-	LD	DE,(SINP)		; SINP -> XC240
-	CALL	MUL			; MUL -> XB3D6
-	LD	DE,(SINB)		; SINB -> XC244
-	CALL	MUL			; MUL -> XB3D6
+	LD	HL,(SINH)
+	LD	DE,(SINP)
+	CALL	MUL
+	LD	DE,(SINB)
+	CALL	MUL
 	POP	DE
 	ADD	HL,DE
-	LD	(sB658+1),HL	; XB659 -> sB658+1
-	LD	HL,(COSH)		; XC23A -> COSH
-	LD	DE,(SINB)		; SINB -> XC244
-	CALL	MUL			; MUL -> XB3D6
+	LD	(sB658+1),HL
+	LD	HL,(COSH)
+	LD	DE,(SINB)
+	CALL	MUL
 	PUSH	HL
-	LD	HL,(SINH)		; XC23C -> SINH
-	LD	DE,(SINP)		; SINP -> XC240
-	CALL	MUL			; MUL -> XB3D6
-	LD	DE,(COSB)		; COSB -> XC242
-	CALL	MUL			; MUL -> XB3D6
+	LD	HL,(SINH)
+	LD	DE,(SINP)
+	CALL	MUL
+	LD	DE,(COSB)
+	CALL	MUL
 	POP	DE
 	OR	A
 	SBC	HL,DE
-	LD	(sB680+1),HL	; XB681 -> sB680+1
-	LD	HL,(SINH)		; XC23C -> SINH
-	LD	DE,(COSP)		; COSP -> XC23E
-	CALL	MUL			; MUL -> XB3D6
-	LD	(sB6A8+1),HL	; XB6A9 -> sB6A8+1
-	LD	HL,(COSP)		; COSP -> XC23E
-	LD	DE,(SINB)		; SINB -> XC244
-	CALL	MUL			; MUL -> XB3D6
-	LD	(sB662+1),HL	; XB663 -> sB662+1
-	LD	HL,(COSP)		; COSP -> XC23E
-	LD	DE,(COSB)		; COSB -> XC242
-	CALL	MUL			; MUL -> XB3D6
-	LD	(sB68A+1),HL		; XB68B -> sB68A+1
-	LD	HL,(SINP)		; SINP -> XC240
-	CALL	NEG_HL		; XB2AD -> NEG_HL
-	LD	(sB6B2+1),HL	; XB6B3 -> sB6B2+1
-	LD	HL,(SINH)		; XC23C -> SINH
-	LD	DE,(COSB)		; COSB -> XC242
-	CALL	MUL			; MUL -> XB3D6
+	LD	(sB680+1),HL
+	LD	HL,(SINH)
+	LD	DE,(COSP)
+	CALL	MUL
+	LD	(sB6A8+1),HL
+	LD	HL,(COSP)
+	LD	DE,(SINB)
+	CALL	MUL
+	LD	(sB662+1),HL
+	LD	HL,(COSP)
+	LD	DE,(COSB)
+	CALL	MUL
+	LD	(sB68A+1),HL
+	LD	HL,(SINP)
+	CALL	NEG_HL
+	LD	(sB6B2+1),HL
+	LD	HL,(SINH)
+	LD	DE,(COSB)
+	CALL	MUL
 	PUSH	HL
-	LD	HL,(COSH)		; XC23A -> COSH
-	LD	DE,(SINP)		; SINP -> XC240
-	CALL	MUL			; MUL -> XB3D6
-	LD	DE,(SINB)		; SINB -> XC244
-	CALL	MUL			; MUL -> XB3D6
+	LD	HL,(COSH)
+	LD	DE,(SINP)
+	CALL	MUL
+	LD	DE,(SINB)
+	CALL	MUL
 	POP	DE
 	OR	A
 	SBC	HL,DE
-	LD	(sB66C+1),HL	; XB66D -> sB66C+1
-	LD	HL,(SINH)		; XC23C -> SINH
-	LD	DE,(SINB)		; SINB -> XC244
-	CALL	MUL			; MUL -> XB3D6
+	LD	(sB66C+1),HL
+	LD	HL,(SINH)
+	LD	DE,(SINB)
+	CALL	MUL
 	PUSH	HL
-	LD	HL,(COSH)		; XC23A -> COSH
-	LD	DE,(SINP)		; SINP -> XC240
-	CALL	MUL			; MUL -> XB3D6
-	LD	DE,(COSB)		; COSB -> XC242
-	CALL	MUL			; MUL -> XB3D6
+	LD	HL,(COSH)
+	LD	DE,(SINP)
+	CALL	MUL
+	LD	DE,(COSB)
+	CALL	MUL
 	POP	DE
 	ADD	HL,DE
-	LD	(sB694+1),HL	; XB695 -> sB694+1
-	LD	HL,(COSH)		; XC23A -> COSH
-	LD	DE,(COSP)		; COSP -> XC23E
-	CALL	MUL			; MUL -> XB3D6
-	LD	(sB6BC+1),HL	; sB6BC+1
-	LD	HL,(CX)			; CX -> XC203
-	LD	(sB676+1),HL	; sB676+1
-	LD	HL,(CY)			; CY -> XC205
-	LD	(sB69E+1),HL	; XB69F -> sB69E+1
-	LD	HL,(CZ)			; CZ -> XC207
-	LD	(sB6C6+1),HL	; XB6C7 -> sB6C6 
-	LD	IY,DISP_BUF		; XC2B4 -> DISP_BUF
-	LD	DE,OBJ_BUF		; XC6B6 -> OBJ_BUF
-	LD	A,(PCT)			; XC6B4 -> PCT
+	LD	(sB694+1),HL
+	LD	HL,(COSH)
+	LD	DE,(COSP)
+	CALL	MUL
+	LD	(sB6BC+1),HL
+	LD	HL,(CX)
+	LD	(sB676+1),HL
+	LD	HL,(CY)
+	LD	(sB69E+1),HL
+	LD	HL,(CZ)
+	LD	(sB6C6+1),HL
+	LD	IY,DISP_BUF
+	LD	DE,OBJ_BUF
+	LD	A,(PCT)
 
-sB627:					; XB627:
-	LD	(sB6FF+1),A		; XB700 -> sB6FF+1
-	LD	HL,(DX)			; DX -> XC209
+sB627:
+	LD	(sB6FF+1),A
+	LD	HL,(DX)
 	LD	A,(DE)
 	INC	DE
 	SUB	L
@@ -1061,8 +1023,8 @@ sB627:					; XB627:
 	INC	DE
 	SBC	A,H
 	LD	H,A
-	LD	(X1),HL  		; XC228 -> X1
-	LD	HL,(DY)			; DY -> XC20B
+	LD	(X1),HL
+	LD	HL,(DY)
 	LD	A,(DE)
 	INC	DE
 	SUB	L
@@ -1071,8 +1033,8 @@ sB627:					; XB627:
 	INC	DE
 	SBC	A,H
 	LD	H,A
-	LD	(Y1),HL			; XC22A -> Y1
-	LD	HL,(DZ)			; DZ -> XC20D
+	LD	(Y1),HL
+	LD	HL,(DZ)
 	LD	A,(DE)
 	INC	DE
 	SUB	L
@@ -1081,113 +1043,113 @@ sB627:					; XB627:
 	INC	DE
 	SBC	A,H
 	LD	H,A
-	LD	(Z1),HL				; XC234 -> Z1
+	LD	(Z1),HL
 	PUSH	DE
-	LD	HL,(X1)				; XC228 -> X1
+	LD	HL,(X1)
 
 sB658:
-	LD	DE,0				; X0000
-	CALL	MUL				; MUL -> XB3D6
+	LD	DE,0
+	CALL	MUL
 	PUSH	HL
-	LD	HL,(Y1)				; XC22A -> Y1
+	LD	HL,(Y1)
 
 sB662:
-	LD	DE,0				; X0000
-	CALL	MUL				; MUL -> XB3D6
+	LD	DE,0
+	CALL	MUL
 	PUSH	HL
-	LD	HL,(Z1)				; XC234 -> Z1
+	LD	HL,(Z1)
 
 sB66C:
-	LD	DE,0				;X0000
-	CALL	MUL				; MUL -> XB3D6
+	LD	DE,0
+	CALL	MUL
 	POP	DE
 	ADD	HL,DE
 	POP	DE
 	ADD	HL,DE
 
 sB676:
-	LD	DE,0				; X0000
+	LD	DE,0
 	ADD	HL,DE
-	LD	(X2),HL				; XC22C -> X2
-	LD	HL,(X1)				; XC228 -> X1
+	LD	(X2),HL
+	LD	HL,(X1)
 
 sB680:
-	LD	DE,0 				; X0000
-	CALL	MUL				; MUL -> XB3D6
+	LD	DE,0
+	CALL	MUL
 	PUSH	HL
-	LD	HL,(Y1)				; XC22A -> Y1
+	LD	HL,(Y1)
 
 sB68A:
-	LD	DE,0				; X0000
-	CALL	MUL				; MUL -> XB3D6
+	LD	DE,0
+	CALL	MUL
 	PUSH	HL
-	LD	HL,(Z1)				; XC234 -> Z1
+	LD	HL,(Z1)
 
 sB694:
-	LD	DE,0 				; X0000
-	CALL	MUL				; MUL -> XB3D6
+	LD	DE,0
+	CALL	MUL
 	POP	DE
 	ADD	HL,DE
 	POP	DE
 	ADD	HL,DE
 
 sB69E:
-	LD	DE,0			; X0000
+	LD	DE,0
 	ADD	HL,DE
-	LD	(Y2),HL			; XC22E -> Y2
-	LD	HL,(X1)			; XC228 -> X1
+	LD	(Y2),HL
+	LD	HL,(X1)
 
 sB6A8:
-	LD	DE,0 			; X0000
-	CALL	MUL			; MUL -> XB3D6
+	LD	DE,0
+	CALL	MUL
 	PUSH	HL
-	LD	HL,(Y1)			; XC22A -> Y1
+	LD	HL,(Y1)
 
 sB6B2:
-	LD	DE,0			; X0000
-	CALL	MUL			; MUL -> XB3D6
+	LD	DE,0
+	CALL	MUL
 	PUSH	HL
-	LD	HL,(Z1)			; XC234 -> Z1
+	LD	HL,(Z1)
 
 sB6BC:
-	LD	DE,0 			; X0000
-	CALL	MUL			; MUL -> XB3D6
+	LD	DE,0
+	CALL	MUL
 	POP	DE
 	ADD	HL,DE
 	POP	DE
 	ADD	HL,DE
 
 sB6C6:
-	LD	DE,0 				; X0000
+	LD	DE,0
 	ADD	HL,DE
 	BIT	7,H
 	JR	Z,sB6D1
-	LD	HL,0				; X0000
+	LD	HL,0
 
-sB6D1:						; XB6D1:
-	LD	BC,032h 			; X0032
+sB6D1:
+	LD	BC,032h
 	ADD	HL,BC
 	PUSH	HL
 	EX	DE,HL
-	LD	HL,(X2)				; XC22C -> X2
-	CALL	XDIV			; XB2B7: -> XDIV
+	LD	HL,(X2)
+	CALL	XDIV
 	ADD	HL,HL
 
-sB6DE:						; XB6DF -> sB6DE+1	
-	LD	DE,0				; X0000
+sB6DE:
+	LD	DE,0
 	ADD	HL,DE
 	LD	(IY+0),L
 	LD	(IY+1),H
 	POP	DE
-	LD	HL,(Y2)				; XC22E -> Y2
-	CALL	XDIV			; XB2B7: -> XDIV
+	LD	HL,(Y2)
+	CALL	XDIV
 
-sB6EF:						; XB6F0 -> sB6EF+1
-	LD	DE,0				; X0000
+sB6EF:
+	LD	DE,0
 	ADD	HL,DE
 	LD	(IY+2),L
 	LD	(IY+3),H
-	LD	DE,04h 				; X0004
+	LD	DE,04h
 	ADD	IY,DE
 	POP	DE
 
@@ -1196,11 +1158,10 @@ sB6FF:
 	DEC	A
 	JP	NZ,sB627
 	RET
-;
-CLIPLINE:				; XB706 -> CLIPLINE
-	LD	HL,(X1)			; XC228 -> X1
-	LD	DE,(X2)			; XC22C -> X2
-	LD	BC,0			; X0000
+CLIPLINE:
+	LD	HL,(X1)
+	LD	DE,(X2)
+	LD	BC,0
 	LD	A,E
 	SUB	L
 	LD	A,D
@@ -1210,21 +1171,21 @@ CLIPLINE:				; XB706 -> CLIPLINE
 	INC	B
 sB719:
 	INC	DE
-	LD	A,(MINX)		; XC215 -> MINX
+	LD	A,(MINX)
 	SUB	E
-	LD	A,(MINX+1)		; XC216 -> MINX+1
+	LD	A,(MINX+1)
 	SBC	A,D
 	RET	P
 	DEC	DE
-	LD	A,(MAXX)		; XC219 -> MAXX
+	LD	A,(MAXX)
 	SUB	L
-	LD	A,(MAXX+1)		; XC21A -> MAXX+1
+	LD	A,(MAXX+1)
 	SBC	A,H
 	RET	M
-	LD	(X1),HL			; XC228 -> X1
-	LD	(X2),DE			; XC22C -> X2
-	LD	HL,(Y1)			; XC22A -> Y1
-	LD	DE,(Y2)			; XC22E -> Y2
+	LD	(X1),HL
+	LD	(X2),DE
+	LD	HL,(Y1)
+	LD	DE,(Y2)
 	LD	A,E
 	SUB	L
 	LD	A,D
@@ -1234,13 +1195,13 @@ sB719:
 	INC	C
 sB744:
 	INC	DE
-	LD	A,(MINY)				; XC217 -> MINY
+	LD	A,(MINY)
 	SUB	E
 	LD	A,0
 	SBC	A,D
 	RET	P
 	DEC	DE
-	LD	A,(MAXY)	 		; XC21B -> MAXY
+	LD	A,(MAXY)
 	SUB	L
 	LD	A,0
 	SBC	A,H
@@ -1250,75 +1211,75 @@ sB744:
 	JR	Z,sB75B
 	EX	DE,HL
 sB75B:
-	LD	(Y1),HL				; XC22A -> Y1
-	LD	(Y2),DE				; XC22E -> Y2
-	LD	HL,(X1)				; XC228 -> X1
-	LD	BC,(MINX)	 		; XC215 -> MINX;
+	LD	(Y1),HL
+	LD	(Y2),DE
+	LD	HL,(X1)
+	LD	BC,(MINX)
 	OR	A
 	SBC	HL,BC
 	JP	P,sB77A
-	CALL	sB841			; XB841 -> sB841
-	LD	(X1),BC				; XC228 -> X1
-	LD	(Y1),DE				; XC22A -> Y1
+	CALL	sB841
+	LD	(X1),BC
+	LD	(Y1),DE
 sB77A:
-	LD	HL,(X2)				; XC22C -> X2
-	LD	BC,(MAXX)			; XC219 -> MAXX
+	LD	HL,(X2)
+	LD	BC,(MAXX)
 	INC	BC
 	OR	A
 	SBC	HL,BC
 	JP	M,sB794
 	DEC	BC
-	CALL	sB841			; XB841 -> sB841
-	LD	(X2),BC				; XC22C -> X2
-	LD	(Y2),DE				; XC22E -> Y2
+	CALL	sB841
+	LD	(X2),BC
+	LD	(Y2),DE
 sB794:
-	LD	HL,(Y1)				; XC22A -> Y1
-	LD	DE,(Y2)				; XC22E -> Y2
+	LD	HL,(Y1)
+	LD	DE,(Y2)
 	LD	A,E
 	SUB	L
 	LD	A,D
 	SBC	A,H
 	JP	P,sB7BE
-	LD	(Y2),HL				; XC22E -> Y2
-	LD	(Y1),DE				; XC22A -> Y1
-	LD	HL,(X1)				; XC228 -> X1
-	LD	DE,(X2)				; XC22C -> X2
-	LD	(X2),HL				; XC22C -> X2
-	LD	(X1),DE				; XC228 -> X1
-	LD	HL,(Y1)				; XC22A -> Y1
-	LD	DE,(Y2)				; XC22E -> Y2
+	LD	(Y2),HL
+	LD	(Y1),DE
+	LD	HL,(X1)
+	LD	DE,(X2)
+	LD	(X2),HL
+	LD	(X1),DE
+	LD	HL,(Y1)
+	LD	DE,(Y2)
 sB7BE:
-	LD	BC,(MAXY)			; XC21B -> MAXY
+	LD	BC,(MAXY)
 	INC	BC
 	OR	A
 	SBC	HL,BC
 	RET	P
 	EX	DE,HL
-	LD	BC,(MINY)			; XC217 -> MINY
+	LD	BC,(MINY)
 	OR	A
 	SBC	HL,BC
 	RET	M
-	LD	HL,(X1)				; XC228 -> X1
-	LD	DE,(Y1)				; XC22A -> Y1
-	LD	(Y1),HL				; XC22A -> Y1
-	LD	(X1),DE				; XC228 -> X1
-	LD	HL,(X2)				; XC22C -> X2
-	LD	DE,(Y2)				; XC22E -> Y2
-	LD	(Y2),HL				; XC22E -> Y2
-	LD	(X2),DE				; XC22C -> X2
-	LD	HL,(X1)				; XC228 -> X1
-	LD	A,(MINY)			; XC217 -> MINY
+	LD	HL,(X1)
+	LD	DE,(Y1)
+	LD	(Y1),HL
+	LD	(X1),DE
+	LD	HL,(X2)
+	LD	DE,(Y2)
+	LD	(Y2),HL
+	LD	(X2),DE
+	LD	HL,(X1)
+	LD	A,(MINY)
 	LD	C,A
 	LD	B,0
 	OR	A
 	SBC	HL,BC
 	JP	P,sB806
-	CALL	sB841			; XB841 -> sB841
-	LD	(X1),BC				; XC228 -> X1
-	LD	(Y1),DE				; XC22A -> Y1
+	CALL	sB841
+	LD	(X1),BC
+	LD	(Y1),DE
 sB806:
-	LD	HL,(X2)				; XC22C -> X2
-	LD	A,(MAXY)			; XC21B -> MAXY
+	LD	HL,(X2)
+	LD	A,(MAXY)
 	LD	C,A
 	LD	B,0
 	INC	C
@@ -1326,38 +1287,37 @@ sB806:
 	SBC	HL,BC
 	JP	M,sB822
 	DEC	C
-	CALL	sB841			; XB841 -> sB841
-	LD	(X2),BC				; XC22C -> X2
-	LD	(Y2),DE				; XC22E -> Y2
+	CALL	sB841
+	LD	(X2),BC
+	LD	(Y2),DE
 sB822:
-	LD	HL,(X1)				; XC228 -> X1
-	LD	DE,(Y1)				; XC22A -> Y1
-	LD	(Y1),HL				; XC22A -> Y1
-	LD	(X1),DE				; XC228 -> X1
-	LD	HL,(X2)				; XC22C -> X2
-	LD	DE,(Y2)				; XC22E -> Y2
-	LD	(Y2),HL				; XC22E -> Y2
-	LD	(X2),DE				; XC22C -> X2
-	JP	LINE				; XB8B4 -> LINE
-;
-sB841:						; XB841 -> sB841
-	LD	HL,(X1)				; XC228 -> X1
-	LD	(XA1),HL			; XC260 -> XA1
-	LD	HL,(X2)				; XC22C -> X2
-	LD	(XA2),HL			; XC266 -> XA2
-	LD	HL,(Y1)				; XC22A -> Y1
-	LD	(YA1),HL			; XC263 -> YA1
-	LD	HL,(Y2)				; XC22E -> Y2
-	LD	(YA2),HL			; XC269 -> YA2
-sB859:						; XB859 -> sB859
-	LD	HL,(YA1)			; XC263 -> YA1
-	LD	DE,(YA2)			; XC269 -> YA2
+	LD	HL,(X1)
+	LD	DE,(Y1)
+	LD	(Y1),HL
+	LD	(X1),DE
+	LD	HL,(X2)
+	LD	DE,(Y2)
+	LD	(Y2),HL
+	LD	(X2),DE
+	JP	LINE
+sB841:
+	LD	HL,(X1)
+	LD	(XA1),HL
+	LD	HL,(X2)
+	LD	(XA2),HL
+	LD	HL,(Y1)
+	LD	(YA1),HL
+	LD	HL,(Y2)
+	LD	(YA2),HL
+sB859:
+	LD	HL,(YA1)
+	LD	DE,(YA2)
 	ADD	HL,DE
 	SRA	H
 	RR	L
 	PUSH	HL
-	LD	HL,(XA1)			; XC260 -> XA1
-	LD	DE,(XA2)			; XC266 -> XA2
+	LD	HL,(XA1)
+	LD	DE,(XA2)
 	ADD	HL,DE
 	SRA	H
 	RR	L
@@ -1365,18 +1325,17 @@ sB859:						; XB859 -> sB859
 	PUSH	HL
 	OR	A
 	SBC	HL,BC
-	LD	(sB88E+1),HL		; XB88F -> sB88E+1
+	LD	(sB88E+1),HL
 	POP	HL
 	JP	P,sB887
-	LD	(XA1),HL			; XC260 -> XA1
-	LD	(YA1),DE			; XC263 -> YA1
+	LD	(XA1),HL
+	LD	(YA1),DE
 	JR	sB88E
-;
 sB887:
-	LD	(XA2),HL			; XC266 -> XA2
-	LD	(YA2),DE			; XC269 -> YA2
-sB88E:						; XB88E -> sE88E
-	LD	HL,0				; X0000
+	LD	(XA2),HL
+	LD	(YA2),DE
+sB88E:
+	LD	HL,0
 	BIT	7,H
 	JR	Z,sB89C
 	LD	A,H
@@ -1394,55 +1353,54 @@ sB89C:
 	CP	2
 	JP	NC,sB859
 	RET
-;
-PSET:					; XB8A8 -> PSET
-	LD	HL,(X1)			; XC228 -> X1
-	LD	(X2),HL			; XC22C -> X2
-	LD	HL,(Y1)			; XC22A -> Y1
-	LD	(Y2),HL			; XC22E -> Y2
-LINE:					; XB8B4 -> LINE
-	LD	A,(XMODE)		; XC257 -> XMODE
+PSET:
+	LD	HL,(X1)
+	LD	(X2),HL
+	LD	HL,(Y1)
+	LD	(Y2),HL
+LINE:
+	LD	A,(XMODE)
 	AND	3
 	ADD	A,A
 	ADD	A,A
 	ADD	A,A
 	ADD	A,0A5H
-	LD	(sB973),A		; XB973 -> sB973
-	LD	(sB9A4),A		; XB9A4 -> sB9A4
+	LD	(sB973),A
+	LD	(sB9A4),A
 	CP	0A5H
-	LD	BC,0382Fh		; X382F -> 0382Fh
+	LD	BC,0382Fh
 	JR	Z,sB8CE
-	LD	BC,03000h		; X3000 -> 03000h
+	LD	BC,03000h
 sB8CE:
 	LD	A,C
-	LD	(sB954),A			; XB954 -> sB954
+	LD	(sB954),A
 	LD	A,B
-	LD	(sB977),A			; XB977 -> sB977
-	LD	(sB9BD),A			; XB9BD -> sB9BD
-	LD	A,(Y1)				; XC22A -> Y1
+	LD	(sB977),A
+	LD	(sB9BD),A
+	LD	A,(Y1)
 	LD	B,A
-	LD	A,(Y2)				; XC22E -> Y2
+	LD	A,(Y2)
 	SUB	B
 	LD	D,A
 	JP	NC,sB900
 	NEG
 	LD	D,A
-	LD	HL,(X1)				; XC228 -> X1
+	LD	HL,(X1)
 	PUSH	HL
-	LD	HL,(X2)				; XC22C -> X2
-	LD	(X1),HL				; XC228 -> X1
+	LD	HL,(X2)
+	LD	(X1),HL
 	POP	HL
-	LD	(X2),HL				; XC22C -> X2
-	LD	A,(Y2)				; XC22E -> Y2
-	LD	(Y1),A				; XC22A -> Y1
+	LD	(X2),HL
+	LD	A,(Y2)
+	LD	(Y1),A
 	LD	A,B
-	LD	(Y2),A				; XC22E -> Y2
+	LD	(Y2),A
 sB900:
-	LD	HL,(X2)				; XC22C -> X2
-	LD	BC,(X1)				; XC228 -> X1
+	LD	HL,(X2)
+	LD	BC,(X1)
 	OR	A
 	SBC	HL,BC
-	LD	BC,0305h			; X0305 -> 0305h
+	LD	BC,0305h
 	JP	NC,sB91A
 	LD	A,H
 	CPL
@@ -1451,15 +1409,15 @@ sB900:
 	CPL
 	LD	L,A
 	INC	HL
-	LD	BC,0B0Dh			; X0B0D -> 0B0Dh
+	LD	BC,0B0Dh
 sB91A:	LD	A,C
-	LD	(sB977-1),A 		; XB976 -> sB977-1
-	LD	(sB9BD-1),A			; XB9BC -> sB9BD-1
+	LD	(sB977-1),A
+	LD	(sB9BD-1),A
 	LD	A,B
-	LD	(sB979),A			; XB979 -> sB979
-	LD	(sB9BF),A			; XB9BF -> sB9BF
+	LD	(sB979),A
+	LD	(sB9BF),A
 	PUSH	HL
-	LD	A,(Y1)				; XC22A -> Y1
+	LD	A,(Y1)
 	LD	L,A
 	LD	H,0
 	ADD	HL,HL
@@ -1471,7 +1429,7 @@ sB91A:	LD	A,C
 	ADD	HL,HL
 	ADD	HL,HL
 	ADD	HL,BC
-	LD	BC,(X1)				; XC228 -> X1
+	LD	BC,(X1)
 	LD	A,C
 	AND	0F8H
 	OR	B
@@ -1483,13 +1441,13 @@ sB91A:	LD	A,C
 	LD	A,0C0H
 	ADC	A,H
 	LD	B,A
-	LD	A,(X1)				; XC228 -> X1
+	LD	A,(X1)
 	AND	7
 	LD	HL,DOT_TABLE
 	ADD	A,L
 	LD	L,A
 	LD	A,(HL)
-sB954:						; XB954
+sB954:
 	NOP
 	LD	L,A
 	LD	A,D
@@ -1499,7 +1457,7 @@ sB954:						; XB954
 	DEC	D
 	JR	NZ,sB961
 	CP	E
-	JP	NC,sB997		; XB997 -> sB997
+	JP	NC,sB997
 sB961:
 	LD	C,A
 	LD	B,0
@@ -1512,16 +1470,16 @@ sB961:
 	POP	DE
 	INC	D
 	INC	E
-	CALL	VRAM_ON		; XB251 -> VRAM_ON
-sB972:					; XB972
+	CALL	VRAM_ON
+sB972:
 	LD	A,(BC)
-sB973:					; XB937
+sB973:
 	OR	L
 	LD	(BC),A
 	RLC	B
-sB977:					; XB977
+sB977:
 	JR	NC,sB97A
-sB979:					; XB979
+sB979:
 	INC	BC
 sB97A:
 	EXX
@@ -1542,20 +1500,19 @@ sB98C:
 	JP	NZ,sB972
 	DEC	D
 	JP	NZ,sB972
-	JP	VRAM_OFF		; XB270 -> VRAM_OFF
-;
-sB997:					; XB997
+	JP	VRAM_OFF
+sB997:
 	LD	C,A
 	LD	B,A
 	SRL	A
 	LD	L,A
 	LD	H,0
 	INC	B
-	CALL	VRAM_ON		; XB251 -> VRAM_ON
-sB9A2:					; XB9A2
+	CALL	VRAM_ON
+sB9A2:
 	EXX
 	LD	A,(BC)
-sB9A4:					; XB9A4
+sB9A4:
 	OR	L
 	LD	(BC),A
 	LD	A,50H
@@ -1576,16 +1533,15 @@ sB9AD:
 sB9BA:
 	EXX
 	RLC	B
-sB9BD:					; XB9BD
+sB9BD:
 	JR	NC,sB9C0
-sB9BF:					; XB9BF
+sB9BF:
 	INC	BC
 sB9C0:
 	EXX
 sB9C1:
 	DJNZ	sB9A2
-	JP	VRAM_OFF 			; XB270 -> VRAM_OFF
-;
+	JP	VRAM_OFF
 SIN_TABLE:
 	DW	0000h,011Dh,023Bh,0359h
 	DW	0476h,0593h,06B0h,07CCh
@@ -1610,32 +1566,30 @@ SIN_TABLE:
 	DW	3F07h,3F36h,3F60h,3F85h
 	DW	3FA6h,3FC1h,3FD8h,3FE9h
 	DW	3FF6h,3FFDh,4000h
-;
-;
 
-EX_RASTER:				; XBA7C -> EX_RASTER
+EX_RASTER:
 	LD	A,L
 	SUB	E
 	LD	A,H
 	SBC	A,D
-	JP	M,RASTER		; XBA84 -> RASTER
+	JP	M,RASTER
 	EX	DE,HL
-RASTER:					; XBA84 -> RASTER
+RASTER:
 	INC	B
 	DEC	B
 	RET	NZ
-	LD	A,(MAXY)		; XC21B -> MAXY
+	LD	A,(MAXY)
 	CP	C
 	RET	C
 	INC	C
 	RET	Z
-	LD	A,(MINY)		; XC217 -> MINY
+	LD	A,(MINY)
 	CP	C
 	RET	NC
 	DEC	C
 	LD	A,C
 	EX	AF,AF'
-	LD	BC,(MINX)		; XC215 -> MINX
+	LD	BC,(MINX)
 	DEC	BC
 	LD	A,C
 	SUB	E
@@ -1651,7 +1605,7 @@ RASTER:					; XBA84 -> RASTER
 	LD	H,B
 	LD	L,C
 sBAAA:
-	LD	BC,(MAXX)				; XC219 -> MAXX
+	LD	BC,(MAXX)
 	LD	A,C
 	SUB	L
 	LD	A,B
@@ -1665,15 +1619,15 @@ sBAAA:
 	LD	D,B
 	LD	E,C
 sBABC:
-	LD	BC,0879h			; X0879 -> 0879h
+	LD	BC,0879h
 	INC	DE
-	LD	BC,0F807h			; XF807 -> 0F807h
+	LD	BC,0F807h
 	LD	A,L
 	AND	C
-	LD	(sBB03+1),A			; XBB04 -> sBB03+1
+	LD	(sBB03+1),A
 	LD	A,E
 	AND	C	
-	LD	(sBBCE+1),A			; XBBCF -> sBBCE+1
+	LD	(sBBCE+1),A
 	LD	A,L
 	AND	B
 	OR	H
@@ -1709,16 +1663,16 @@ sBABC:
 	LD	A,0C0H
 	ADC	A,H
 	LD	B,A
-	LD	HL,MASKS		; XC25A -> MASKS
+	LD	HL,MASKS
 	LD	A,E
 	AND	3
 	ADD	A,L
 	LD	L,A
 	LD	A,(HL)
-	LD	(sBB2B+1),A		; XBB2C -> sBB2B+1
+	LD	(sBB2B+1),A
 	INC	D
 	DEC	D
-	JP	Z,sBBE5			; XBBE5 -> sBBE5
+	JP	Z,sBBE5
 
 sBB03:
 	LD	A,0
@@ -1729,17 +1683,17 @@ sBB03:
 	LD	L,A
 	CPL
 	LD	H,A
-	CALL	VRAM_ON		; XB251 -> VRAM_ON
+	CALL	VRAM_ON
 	LD	A,(BC)
 	AND	L
 	LD	L,A
-	LD	A,(sBB2B+1)		; XBB2C -> sBB2B+1
+	LD	A,(sBB2B+1)
 	AND	H
 	OR	L
 	LD	(BC),A
 	INC	BC
 	DEC	D
-	JP	Z,sBBCE			; XBBCE -> sBBCE
+	JP	Z,sBBCE
 	LD	A,50H
 	SUB	D
 	ADD	A,A
@@ -1748,10 +1702,9 @@ sBB03:
 	LD	L,A
 	JR	NC,sBB2B
 	INC	H
-sBB2B:					; XBB2B -> sBB2B
+sBB2B:
 	LD	A,0
 	JP	(HL)
-;
 sBB2E:
 	LD	(BC),A
 	INC	BC
@@ -1913,7 +1866,7 @@ sBB2E:
 	INC	BC
 	LD	(BC),A
 	INC	BC
-sBBCE:						; XBBCE
+sBBCE:
 	LD	A,0
 	LD	HL,LINE_SIDE
 	ADD	A,L
@@ -1922,24 +1875,23 @@ sBBCE:						; XBBCE
 	LD	H,A
 	CPL
 	LD	L,A
-sBBD9:						; XBBD9 -> sBBD9
+sBBD9:
 	LD	A,(BC)
 	AND	L
 	LD	L,A
-	LD	A,(sBB2B+1)			; XBB2C -> sBB2B+1
+	LD	A,(sBB2B+1)
 	AND	H
 	OR	L
 	LD	(BC),A
-	JP	VRAM_OFF			; XB270 -> VRAM_OFF
-;
-sBBE5:						; XBBE5 -> sBBE5
-	CALL	VRAM_ON 		; XB251 -> VRAM_ON
-	LD	A,(sBB03+1) 		; XBB04 -> sBB03+1
+	JP	VRAM_OFF
+sBBE5:
+	CALL	VRAM_ON
+	LD	A,(sBB03+1)
 	LD	HL,LINE_SIDE
 	LD	D,L
 	ADD	A,L
 	LD	L,A
-	LD	A,(sBBCE+1)			; XBBCF -> sBBCE+1
+	LD	A,(sBBCE+1)
 	LD	E,(HL)
 	ADD	A,D
 	LD	L,A
@@ -1950,19 +1902,18 @@ sBBE5:						; XBBE5 -> sBBE5
 	CPL
 	LD	L,A
 	JR	sBBD9
-;
-POINT:						; XBBFF -> POINT
+POINT:
 	INC	B
 	DEC	B
-	JP	NZ,sBCA1			; XBCA1 -> sBCA1
+	JP	NZ,sBCA1
 	LD	A,0C7H
 	CP	C
-	JP	C,sBCA1				; XBCA1 -> sBCA1
+	JP	C,sBCA1
 	LD	A,7FH
 	SUB	E
 	LD	A,2
 	SBC	A,D
-	JP	C,sBCA1				; XBCA1 -> sBCA1
+	JP	C,sBCA1
 	PUSH	BC
 	PUSH	DE
 	PUSH	HL
@@ -2000,12 +1951,12 @@ POINT:						; XBBFF -> POINT
 	LD	A,6
 	OUT	(0B4H),A
 	IN	A,(0B5H)
-	LD	(sB274+1),A			; XB275 -> sB274+1
+	LD	(sB274+1),A
 	IN	A,(0B5H)
-	LD	(sB278+1),A			; XB279 -> sB278+1
+	LD	(sB278+1),A
 	LD	A,6
 	OUT	(0B4H),A
-	LD	A,(PLANE)		 	; XC256 -> PLANE
+	LD	A,(PLANE)
 	AND	4
 	ADD	A,A
 	ADD	A,20H
@@ -2057,79 +2008,77 @@ sBC87:	LD	A,6
 	JR	Z,sBC99
 	SET	3,D
 sBC99:
-	CALL	VRAM_OFF		; XB270 -> VRAM_OFF
+	CALL	VRAM_OFF
 	LD	A,D
 	POP	HL
 	POP	DE
 	POP	BC
 	RET
-;
-sBCA1:						; XBCA1 -> sBCA1
+sBCA1:
 	LD	A,0FFH
 	RET
-;
 
-TRIANGLE:					; XBCA4 -> TRIANGLE
-	LD	A,(X1+1) 			; XC229 -> X1+1
+TRIANGLE:
+	LD	A,(X1+1)
 	LD	B,A
-	LD	A,(X2+1)			; XC22D -> X2+1
+	LD	A,(X2+1)
 	LD	C,A
-	LD	A,(X3+1)			; XC231 -> X3+1
+	LD	A,(X3+1)
 	AND	B
 	AND	C
 	AND	0FCH
 	RET	NZ
-	LD	A,(Y1+1)			; XC22B -> Y1+1
-	LD	HL,(Y3)				; XC232 -> Y3
+	LD	A,(Y1+1)
+	LD	HL,(Y3)
 	AND	H
-	LD	DE,(Y2)				; XC22E -> Y2
+	LD	DE,(Y2)
 	AND	D
 	ADD	A,A
 	RET	C
 	SBC	HL,DE
 	JP	P,sBCDF
-	LD	HL,(Y3)				; XC232 -> Y3
-	LD	(Y3),DE				; XC232 -> Y3
-	LD	(Y2),HL				; XC22E -> Y2
-	LD	HL,(X2)				; XC22C -> X2
-	LD	DE,(X3)				; XC230 -> X3
-	LD	(X2),DE				; XC22C -> X2
-	LD	(X3),HL				; XC230 -> X3
+	LD	HL,(Y3)
+	LD	(Y3),DE
+	LD	(Y2),HL
+	LD	HL,(X2)
+	LD	DE,(X3)
+	LD	(X2),DE
+	LD	(X3),HL
 sBCDF:
-	LD	HL,(Y3)				; XC232 -> Y3
-	LD	DE,(Y1)				; XC22A -> Y1
+	LD	HL,(Y3)
+	LD	DE,(Y1)
 	OR	A
 	SBC	HL,DE
 	JP	P,sBD14
-	LD	HL,(Y2)				; XC22E -> Y2
-	LD	BC,(Y3)				; XC232 -> Y3
-	LD	(Y3),DE				; XC232 -> Y3
-	LD	(Y1),HL				; XC22A -> Y1
-	LD	(Y2),BC				; XC22E -> Y2
-	LD	HL,(X1)				; XC228 -> X1
-	LD	DE,(X2)				; XC22C -> X2
-	LD	BC,(X3)				; XC230 -> X3
-	LD	(X3),HL				; XC230 -> X3
-	LD	(X1),DE				; XC228 -> X1
-	LD	(X2),BC				; XC22C -> X2
+	LD	HL,(Y2)
+	LD	BC,(Y3)
+	LD	(Y3),DE
+	LD	(Y1),HL
+	LD	(Y2),BC
+	LD	HL,(X1)
+	LD	DE,(X2)
+	LD	BC,(X3)
+	LD	(X3),HL
+	LD	(X1),DE
+	LD	(X2),BC
 sBD14:
-	LD	HL,(Y2)				; XC22E -> Y2
-	LD	DE,(Y1)				; XC22A -> Y1
+	LD	HL,(Y2)
+	LD	DE,(Y1)
 	OR	A
 	SBC	HL,DE
 	JP	P,sBD39
-	LD	HL,(Y2)				; XC22E -> Y2
-	LD	(Y2),DE				; XC22E -> Y2
-	LD	(Y1),HL				; XC22A -> Y1
-	LD	HL,(X1)				; XC228 -> X1
-	LD	DE,(X2)				; XC22C -> X2
-	LD	(X1),DE				; XC228 -> X1
-	LD	(X2),HL				; XC22C -> X2
+	LD	HL,(Y2)
+	LD	(Y2),DE
+	LD	(Y1),HL
+	LD	HL,(X1)
+	LD	DE,(X2)
+	LD	(X1),DE
+	LD	(X2),HL
 sBD39:
-	LD	HL,(X1)				; XC228 -> X1
-	LD	DE,(X2)				; XC22C -> X2
-	LD	(SX),HL				; XC248 -> SX
-	LD	(_EX_),HL			; XC24A -> _EX_
+	LD	HL,(X1)
+	LD	DE,(X2)
+	LD	(SX),HL
+	LD	(_EX_),HL
 	EX	DE,HL
 	LD	A,3
 	OR	A
@@ -2145,14 +2094,14 @@ sBD39:
 	INC	HL
 	LD	A,0BH
 	CP	0AFH
-sBD5C:						; XBD5C -> sBD5C
-	LD	(sBE42),A			; XBE42 -> sBE42
-	LD	(sBE31+1),HL		; XBE32 -> sBE31+1
-	LD	HL,(X3) 			; XC230 -> X3
+sBD5C:
+	LD	(sBE42),A
+	LD	(sBE31+1),HL
+	LD	HL,(X3)
 	LD	A,3
 	OR	A
 	SBC	HL,DE
-	JR	Z,sBD7A-1			; XBD79 -> sBD7A-1
+	JR	Z,sBD7A-1
 	JP	P,sBD7A
 	LD	A,H
 	CPL
@@ -2164,23 +2113,23 @@ sBD5C:						; XBD5C -> sBD5C
 	LD	A,0BH
 	CP	0AFH
 sBD7A:
-	LD	(sBE61),A			; XBE61 -> sBE61
-	LD	(sBE50+1),HL		; XBE51 -> sBE50+1
-	LD	HL,(Y1)				; XC22A -> Y1
-	LD	(PY),HL				; XC284 -> PY
+	LD	(sBE61),A
+	LD	(sBE50+1),HL
+	LD	HL,(Y1)
+	LD	(PY),HL
 	EX	DE,HL
-	LD	HL,(Y3)				; XC232 -> Y3
+	LD	HL,(Y3)
 	OR	A
 	SBC	HL,DE
-	LD	(sBE59+1),HL		; XBE5A -> sBE59+1
-	LD	HL,(Y3)				; XC232 -> Y3
-	LD	DE,(Y2)				; XC22E -> Y2
+	LD	(sBE59+1),HL
+	LD	HL,(Y3)
+	LD	DE,(Y2)
 	OR	A
 	SBC	HL,DE
 	LD	A,H
 	OR	L
 	PUSH	HL
-	LD	HL,(Y1)				; XC22A -> Y1
+	LD	HL,(Y1)
 	EX	DE,HL
 	SBC	HL,DE
 	PUSH	HL
@@ -2188,30 +2137,29 @@ sBD7A:
 	POP	DE
 	POP	HL
 	EXX
-	LD	(sBE3A+1),HL		; XBE3B -> sBE3A+1
+	LD	(sBE3A+1),HL
 	JR	NZ,sBDD2
-	LD	HL,(X2)				; XC22C -> X2
-	LD	(SX),HL				; XC248 -> SX
+	LD	HL,(X2)
+	LD	(SX),HL
 	OR	A
 	JR	NZ,sBDEB
-	LD	HL,(X1)				; XC228 -> X1
-	LD	DE,(X2)				; XC22C -> X2
-	LD	BC,(Y1)				; XC22A -> Y1
-	CALL	EX_RASTER		; XBA7C -> EX_RASTER
-	LD	HL,(X2)				; XC22C -> X2
-	LD	DE,(X3)				; XC230 -> X3
-	LD	BC,(Y1)				; XC22A -> Y1
-	JP	EX_RASTER			; XBA7C -> EX_RASTER
-;
+	LD	HL,(X1)
+	LD	DE,(X2)
+	LD	BC,(Y1)
+	CALL	EX_RASTER
+	LD	HL,(X2)
+	LD	DE,(X3)
+	LD	BC,(Y1)
+	JP	EX_RASTER
 sBDD2:
 	SRA	H
 	RR	L
-	LD	(R1),HL				; XC286 -> R1
-	LD	HL,(sBE59+1)		; XBE5A -> sBE59+1
+	LD	(R1),HL
+	LD	HL,(sBE59+1)
 	SRA	H
 	RR	L
-	LD	(R2),HL				; XC288 -> R2
-	CALL	sBE1B			; XBE1B -> sBE1B
+	LD	(R2),HL
+	CALL	sBE1B
 	EXX
 	LD	A,H
 	OR	L
@@ -2219,15 +2167,15 @@ sBDD2:
 	RET	Z
 sBDEB:
 	EXX
-	LD	(sBE3A+1),HL			; XBE3B -> sBE3A+1
+	LD	(sBE3A+1),HL
 	LD	D,H
 	LD	E,L
 	SRA	H
 	RR	L
-	LD	(R1),HL				; XC286 -> R1
+	LD	(R1),HL
 	EXX
-	LD	HL,(X3)				; XC230 -> X3
-	LD	DE,(X2)				; XC22C -> X2
+	LD	HL,(X3)
+	LD	DE,(X2)
 	LD	A,3
 	OR	A
 	SBC	HL,DE
@@ -2243,63 +2191,62 @@ sBDEB:
 	LD	A,0BH
 	CP	0AFH
 sBE15:
-	LD	(sBE42),A			; XBE42 -> sBE42
-	LD	(sBE31+1),HL		; XBE32 -> sBE31+1
-sBE1B:						; XBE1B
-	LD	HL,(PY)				; XC284 -> PY
+	LD	(sBE42),A
+	LD	(sBE31+1),HL
+sBE1B:
+	LD	HL,(PY)
 	LD	B,H
 	LD	C,L
 	INC	HL
-	LD	(PY),HL				; XC284 -> PY
-	LD	HL,(SX)				; XC248 -> SX
-	LD	DE,(_EX_)			; XC24A -> _EX_
-	CALL	EX_RASTER		; XBA7C -> EX_RASTER
-	LD	HL,(R1)				; XC286 -> R1
+	LD	(PY),HL
+	LD	HL,(SX)
+	LD	DE,(_EX_)
+	CALL	EX_RASTER
+	LD	HL,(R1)
 sBE31:
-	LD	DE,0 				; X0000
+	LD	DE,0
 	OR	A
 	SBC	HL,DE
 	JP	P,sBE4A
 sBE3A:
-	LD	DE,0 				; X0000
-	LD	BC,(SX)				; XC248 -> SX
+	LD	DE,0
+	LD	BC,(SX)
 sBE41:
 	ADD	HL,DE
-sBE42:						; XBE42
+sBE42:
 	NOP
 	JP	NC,sBE41
-	LD	(SX),BC				; XC248 -> SX
+	LD	(SX),BC
 sBE4A:
-	LD	(R1),HL				; XC286 -> R1
-	LD	HL,(R2)				; XC288 -> R2
+	LD	(R1),HL
+	LD	HL,(R2)
 sBE50:
-	LD	DE,0				; X0000
+	LD	DE,0
 	OR	A
 	SBC	HL,DE
 	JP	P,sBE69
 
 sBE59:	
-	LD	DE,0 				; X0000
-	LD	BC,(_EX_)			; XC24A -> _EX_
+	LD	DE,0
+	LD	BC,(_EX_)
 sBE60:
 	ADD	HL,DE
-sBE61:						; XBE61 -> sBE61
+sBE61:
 	NOP
 	JP	NC,sBE60
-	LD	(_EX_),BC			; XC24A -> _EX_
+	LD	(_EX_),BC
 sBE69:
-	LD	(R2),HL				; XC288 -> R2
+	LD	(R2),HL
 	EXX
 	DEC	DE
 	LD	A,D
 	OR	E
 	EXX
-	JP	NZ,sBE1B			; XBE1B -> sBE1B
+	JP	NZ,sBE1B
 	RET
-;
-BOX_FULL:					; XBE75 -> BOX_FULL
-	LD	HL,(X1)				; XC228 -> X1
-	LD	DE,(X2)				; XC22C -> X2
+BOX_FULL:
+	LD	HL,(X1)
+	LD	DE,(X2)
 	PUSH	HL
 	OR	A
 	SBC	HL,DE
@@ -2311,7 +2258,7 @@ sBE85:
 	RET	NZ
 	BIT	7,H
 	JR	Z,sBE8F
-	LD	HL,0 				; X0000
+	LD	HL,0
 sBE8F:
 	LD	A,7FH
 	SUB	L
@@ -2323,20 +2270,20 @@ sBE8F:
 	LD	A,2
 	SBC	A,D
 	JR	NC,sBEA1
-	LD	DE,027Fh			; X027F -> 027Fh
+	LD	DE,027Fh
 sBEA1:
-	LD	(sBEDE+1),HL		; XBEDF -> sBEDE+1
-	LD	(sBEDE+4),DE		; XBEE2 -> sBEDE+4
-	LD	HL,(Y2)				; XC22E -> Y2
-	LD	DE,(Y1)				; XC22A -> Y1
+	LD	(sBEDE+1),HL
+	LD	(sBEDE+4),DE
+	LD	HL,(Y2)
+	LD	DE,(Y1)
 	LD	A,H
 	BIT	7,H
 	JR	Z,sBEB7
-	LD	HL,0 				; X0000
+	LD	HL,0
 sBEB7:	AND	D
 	BIT	7,D
 	JR	Z,sBEBF
-	LD	DE,0				; X0000
+	LD	DE,0
 sBEBF:	RLCA
 	RET	C
 	OR	A
@@ -2366,29 +2313,28 @@ sBED9:
 	LD	B,0
 
 sBEDE:
-	LD	HL,0 				; X0000
-	LD	DE,0				; X0000
-	CALL	RASTER			; XBA84 -> RASTER
+	LD	HL,0
+	LD	DE,0
+	CALL	RASTER
 	EXX
 	INC	E
 	DJNZ	sBED9
 	RET
-;
-CIRCLE_FULL: 				; XBEEC -> CIRCLE_FULL
+CIRCLE_FULL:
 	XOR	A
 	EXX
 	LD	E,A
 	LD	D,A
-	LD	(FLG),A				; XC258 -> FLG
-	LD	HL,(X2)				; XC22C -> X2
-	LD	(_R_),HL			; XC246 -> _R_
+	LD	(FLG),A
+	LD	HL,(X2)
+	LD	(_R_),HL
 	LD	B,H
 	LD	C,L
 	LD	A,B
 	OR	C
 	EXX
-	JP	Z,DOT				; XBFBE -> DOT
-sBF01:						; XBF01
+	JP	Z,DOT
+sBF01:
 	EXX
 	LD	H,D
 	LD	L,E
@@ -2398,20 +2344,20 @@ sBF01:						; XBF01
 	EXX
 	RET	P
 	JR	Z,sBF31
-	CALL	sBF93				; XBF93
-	LD	A,(FLG)					; XC258 -> FLG
+	CALL	sBF93
+	LD	A,(FLG)
 	OR	A
 	JR	NZ,sBF31
-	LD	HL,(SX)					; XC248 -> SX
-	LD	DE,(_EX_)				; XC24A -> _EX_
-	LD	BC,(YA)					; XC275 -> YA
-	CALL	RASTER				; XBA84 -> RASTER
-	LD	HL,(SX)					; XC248 -> SX
-	LD	DE,(_EX_)				; XC24A -> _EX_
-	LD	BC,(YB)					; XC27B -> YB
-	CALL	RASTER				; XBA84 -> RASTER
+	LD	HL,(SX)
+	LD	DE,(_EX_)
+	LD	BC,(YA)
+	CALL	RASTER
+	LD	HL,(SX)
+	LD	DE,(_EX_)
+	LD	BC,(YB)
+	CALL	RASTER
 sBF31:
-	CALL	sBF93				; XBF93
+	CALL	sBF93
 	EXX
 	LD	H,D
 	LD	L,E
@@ -2420,23 +2366,23 @@ sBF31:
 	SBC	HL,BC
 	EXX
 	JR	Z,sBF64
-	LD	HL,(SX)					; XC248 -> SX
-	LD	DE,(_EX_)				; XC24A -> _EX_
-	LD	BC,(YA)					; XC275 -> YA
-	CALL	RASTER				; XBA84 -> RASTER
-	LD	HL,(YA)					; XC275 -> YA
-	LD	DE,(YB)					; XC27B -> YB
+	LD	HL,(SX)
+	LD	DE,(_EX_)
+	LD	BC,(YA)
+	CALL	RASTER
+	LD	HL,(YA)
+	LD	DE,(YB)
 	OR	A
 	SBC	HL,DE
 	JR	Z,sBF64
 	LD	B,D
 	LD	C,E
-	LD	HL,(SX)					; XC248 -> SX
-	LD	DE,(_EX_)				; XC24A -> _EX_
-	CALL	RASTER				; XBA84 -> RASTER
+	LD	HL,(SX)
+	LD	DE,(_EX_)
+	CALL	RASTER
 sBF64:
 	LD	A,1
-	LD	(FLG),A					; XC258 -> FLG
+	LD	(FLG),A
 	EXX
 	INC	DE
 	PUSH	DE
@@ -2446,66 +2392,63 @@ sBF64:
 	DEC	HL
 	LD	B,H
 	LD	C,L
-	LD	HL,(_R_)				; XC246 -> _R_
+	LD	HL,(_R_)
 	OR	A
 	SBC	HL,BC
-	LD	(_R_),HL				; XC246 -> _R_
-	JP	NC,sBF01				; XBF01
+	LD	(_R_),HL
+	JP	NC,sBF01
 	XOR	A
-	LD	(FLG),A					; XC258 -> FLG
+	LD	(FLG),A
 	EXX
 	DEC	BC
 	PUSH	BC
 	EXX
 	POP	HL
 	ADD	HL,HL
-	LD	BC,(_R_)			; XC246 -> _R_
+	LD	BC,(_R_)
 	ADD	HL,BC
-	LD	(_R_),HL			; XC246 -> _R_
-	JP	sBF01				; XBF01
-;
-sBF93:						; XBF93
+	LD	(_R_),HL
+	JP	sBF01
+sBF93:
 	EXX
-	LD	HL,(X1)				; XC228 -> X1
+	LD	HL,(X1)
 	OR	A
 	SBC	HL,DE
-	LD	(SX),HL				; XC248 -> SX
-	LD	HL,(X1)				; XC228 -> X1
+	LD	(SX),HL
+	LD	HL,(X1)
 	ADD	HL,DE
-	LD	(_EX_),HL			; XC24A -> _EX_
+	LD	(_EX_),HL
 	PUSH	BC
 	SRA	B
 	RR	C
-	LD	HL,(Y1)				; XC22A -> Y1
+	LD	HL,(Y1)
 	OR	A
 	SBC	HL,BC
-	LD	(YA),HL				; XC275 -> YA
-	LD	HL,(Y1)				; XC22A -> Y1
+	LD	(YA),HL
+	LD	HL,(Y1)
 	ADD	HL,BC
-	LD	(YB),HL				; XC27B -> YB
+	LD	(YB),HL
 	LD	B,D
 	LD	C,E
 	POP	DE
 	EXX
 	RET
-;
-DOT:						; XBFBE	-> DOT
-	LD	HL,(X1)				; XC228 -> X1
-	LD	DE,(X1)				; XC228 -> X1
-	LD	BC,(Y1)				; XC22A -> Y1
-	JP	RASTER				; XBA84 -> RASTER
-;
-DISP_FLAME: 				; XBFCC - > DISP_FLAME
-	LD	A,(PCT)				; XC6B4 -> PCT
+DOT:
+	LD	HL,(X1)
+	LD	DE,(X1)
+	LD	BC,(Y1)
+	JP	RASTER
+DISP_FLAME:
+	LD	A,(PCT)
 	OR	A
 	RET	Z
-	LD	A,(LCT)				; XC6B5 -> LCT
+	LD	A,(LCT)
 	OR	A
 	RET	Z
-	LD	HL,LINE_BUF			; XCCB6 -> LINE_BUF
+	LD	HL,LINE_BUF
 
 sBFD9:
-	LD	(sC00D+1),A			; XC00E -> sC00D+1
+	LD	(sC00D+1),A
 	LD	C,(HL)
 	INC	HL
 	LD	A,(HL)
@@ -2515,9 +2458,9 @@ sBFD9:
 	LD	H,0
 	ADD	HL,HL
 	ADD	HL,HL
-	LD	DE,DISP_BUF		; XC2B4 -> DISP_BUF
+	LD	DE,DISP_BUF
 	ADD	HL,DE
-	LD	DE,X1			; XC228 -> X1
+	LD	DE,X1
 	LDI
 	LDI
 	LDI
@@ -2526,14 +2469,14 @@ sBFD9:
 	LD	H,0
 	ADD	HL,HL
 	ADD	HL,HL
-	LD	DE,DISP_BUF		; XC2B4 -> DISP_BUF
+	LD	DE,DISP_BUF
 	ADD	HL,DE
-	LD	DE,X2			; XC22C -> X2
+	LD	DE,X2
 	LDI
 	LDI
 	LDI
 	LDI
-	CALL	CLIPLINE		; XB706 -> CLIPLINE
+	CALL	CLIPLINE
 	POP	HL
 
 sC00D:
@@ -2541,54 +2484,38 @@ sC00D:
 	DEC	A
 	JP	NZ,sBFD9
 	RET
-;
-SPLINE:						; XC014 -> SPLINE
-	LD	HL,(X1)				; XC228 -> X1
-	LD	DE,(X3)				; XC230 -> X3
+SPLINE:
+	LD	HL,(X1)
+	LD	DE,(X3)
 	ADD	HL,DE
 	SRA	H
 	RR	L
 	EX	DE,HL
-	LD	HL,(X2)				; XC22C -> X2
+	LD	HL,(X2)
 	ADD	HL,HL
 	OR	A
 	SBC	HL,DE
-	LD	(X2),HL				; XC22C -> X2
-	LD	HL,(Y1)				; XC22A -> Y1
-	LD	DE,(Y3)				; XC232 -> Y3
+	LD	(X2),HL
+	LD	HL,(Y1)
+	LD	DE,(Y3)
 	ADD	HL,DE
 	SRA	H
 	RR	L
 	EX	DE,HL
-	LD	HL,(Y2)				; XC22E -> Y2
+	LD	HL,(Y2)
 	ADD	HL,HL
 	OR	A
 	SBC	HL,DE
-	LD	(Y2),HL				; XC22E -> Y2
+	LD	(Y2),HL
 	XOR	A
-	LD	HL,(X1)				; XC228 -> X1
-	LD	(XA1+1),HL			; XC261 -> XA1+1
-	LD	(XA1),A				; XC260 -> XA1
-	LD	HL,(Y1)				; XC22A -> Y1
-	LD	(YA1+1),HL			; XC264 -> YA1+1
-	LD	(YA1),A				; XC263 -> YA1
-	LD	HL,(X2)				; XC22C -> X2
-	LD	DE,(X1)				; XC228 -> X1
-	XOR	A
-	SBC	HL,DE
-	SRA	H
-	RR	L
-	RRA
-	SRA	H
-	RR	L
-	RRA
-	SRA	H
-	RR	L
-	RRA
-	LD	(XA),A				; XC272 -> XA
-	LD	(XA+1),HL			; XC273 -> XA+1
-	LD	HL,(Y2)				; XC22E -> Y2
-	LD	DE,(Y1)				; XC22A -> Y1
+	LD	HL,(X1)
+	LD	(XA1+1),HL
+	LD	(XA1),A
+	LD	HL,(Y1)
+	LD	(YA1+1),HL
+	LD	(YA1),A
+	LD	HL,(X2)
+	LD	DE,(X1)
 	XOR	A
 	SBC	HL,DE
 	SRA	H
@@ -2600,147 +2527,162 @@ SPLINE:						; XC014 -> SPLINE
 	SRA	H
 	RR	L
 	RRA
-	LD	(YA),A				; XC275 -> YA
-	LD	(YA+1),HL			; XC276 -> YA+1
-	LD	HL,(X2)				; XC22C -> X2
+	LD	(XA),A
+	LD	(XA+1),HL
+	LD	HL,(Y2)
+	LD	DE,(Y1)
+	XOR	A
+	SBC	HL,DE
+	SRA	H
+	RR	L
+	RRA
+	SRA	H
+	RR	L
+	RRA
+	SRA	H
+	RR	L
+	RRA
+	LD	(YA),A
+	LD	(YA+1),HL
+	LD	HL,(X2)
 	ADD	HL,HL
 	EX	DE,HL
-	LD	HL,(X1)				; XC228 -> X1
+	LD	HL,(X1)
 	OR	A
 	SBC	HL,DE
-	LD	DE,(X3)				; XC230 -> X3
+	LD	DE,(X3)
 	ADD	HL,DE
 	LD	A,H
 	ADD	A,A
 	SBC	A,A
-	LD	(XB+2),A			; XC27A -> XB+2
-	LD	(XB),HL				; XC278 -> XB
+	LD	(XB+2),A
+	LD	(XB),HL
 	ADD	HL,HL
 	ADC	A,A
-	LD	(XC+2),A		; XC280 -> XC+2
-	LD	(XC),HL			; XC27E -> XC
-	LD	HL,(Y2)			; XC22E -> Y2
+	LD	(XC+2),A
+	LD	(XC),HL
+	LD	HL,(Y2)
 	ADD	HL,HL
 	EX	DE,HL
-	LD	HL,(Y1)			; XC22A -> Y1
+	LD	HL,(Y1)
 	OR	A
 	SBC	HL,DE
-	LD	DE,(Y3)			; XC232 -> Y3
+	LD	DE,(Y3)
 	ADD	HL,DE
 	LD	A,H
 	ADD	A,A
 	SBC	A,A
-	LD	(YB+2),A 		; XC27D -> YB+2
-	LD	(YB),HL			; XC27B -> YB
+	LD	(YB+2),A
+	LD	(YB),HL
 	ADD	HL,HL
 	ADC	A,A
-	LD	(YC+2),A		; XC283 -> YC+2
-	LD	(YC),HL			; XC281 -> YC
+	LD	(YC+2),A
+	LD	(YC),HL
 	XOR	A
 	LD	H,A
 	LD	L,A
-	LD	(XA2),HL			; XC266 -> XA2
-	LD	(XA2+2),A			; XC268 -> XA2+2
-	LD	(YA2),HL			; XC269 -> YA2
-	LD	(YA2+2),A			; XC26B -> YA2+2
-	LD	(XA3),HL			; XC26C -> XA3 
-	LD	(XA3+2),A			; XC26E -> XA3+2
-	LD	(YA3),HL			; XC26F -> YA3
-	LD	(YA3+2),A			; XC271 -> YA3+2
+	LD	(XA2),HL
+	LD	(XA2+2),A
+	LD	(YA2),HL
+	LD	(YA2+2),A
+	LD	(XA3),HL
+	LD	(XA3+2),A
+	LD	(YA3),HL
+	LD	(YA3+2),A
 	LD	C,11H
-	LD	IY,WORK				; XC28C -> WORK
-sC0F6:						; XC0F6:
+	LD	IY,WORK
+sC0F6:
 	PUSH	BC
-	LD	HL,(XA1)			; XC260 -> XA1
-	LD	A,(XA1+2)			; XC262 -> XA1+2
+	LD	HL,(XA1)
+	LD	A,(XA1+2)
 	LD	B,A
-	LD	DE,(XA2)			; XC266 -> XA2
-	LD	A,(XA2+2)			; XC268 -> XA2+2
+	LD	DE,(XA2)
+	LD	A,(XA2+2)
 	ADD	HL,DE
 	ADC	A,B
 	LD	B,A
-	LD	DE,(XA3)			; XC26C -> XA3 
-	LD	A,(XA3+2)			; XC26E -> XA3+2
+	LD	DE,(XA3)
+	LD	A,(XA3+2)
 	ADD	HL,DE
 	ADC	A,B
 	LD	(IY+0),H
 	LD	(IY+1),A
-	LD	HL,(YA1)			; XC263 -> YA1
-	LD	A,(YA1+2)			; XC265 -> YA1+2
+	LD	HL,(YA1)
+	LD	A,(YA1+2)
 	LD	B,A
-	LD	DE,(YA2)			; XC269 -> YA2
-	LD	A,(YA2+2)			; XC26B -> YA2+2
+	LD	DE,(YA2)
+	LD	A,(YA2+2)
 	ADD	HL,DE
 	ADC	A,B
 	LD	B,A
-	LD	DE,(YA3)			; XC26F -> YA3
-	LD	A,(YA3+2)			; XC271 -> YA3+2
+	LD	DE,(YA3)
+	LD	A,(YA3+2)
 	ADD	HL,DE
 	ADC	A,B
 	LD	(IY+2),H
 	LD	(IY+3),A
-	LD	HL,(XA2)			; XC266 -> XA2
-	LD	A,(XA2+2)			; XC268 -> XA2+2
+	LD	HL,(XA2)
+	LD	A,(XA2+2)
 	LD	B,A
-	LD	DE,(XA)				; XC272 -> XA
-	LD	A,(XA+2)			; XC274 -> XA+2
+	LD	DE,(XA)
+	LD	A,(XA+2)
 	ADD	HL,DE
 	ADC	A,B
-	LD	(XA2),HL			; XC266 -> XA2
-	LD	(XA2+2),A			; XC268 -> XA2+2
-	LD	HL,(YA2)			; XC269 -> YA2
-	LD	A,(YA2+2)			; XC26B -> YA2+2
+	LD	(XA2),HL
+	LD	(XA2+2),A
+	LD	HL,(YA2)
+	LD	A,(YA2+2)
 	LD	B,A
-	LD	DE,(YA)				; XC275 -> YA
-	LD	A,(YA+2)			; XC277 -> YA+2
+	LD	DE,(YA)
+	LD	A,(YA+2)
 	ADD	HL,DE
 	ADC	A,B
-	LD	(YA2),HL			; XC269 -> YA2
-	LD	(YA2+2),A			; XC26B -> YA2+2
-	LD	HL,(XA3)			; XC26C -> XA3 
-	LD	A,(XA3+2)			; XC26E -> XA3+2
+	LD	(YA2),HL
+	LD	(YA2+2),A
+	LD	HL,(XA3)
+	LD	A,(XA3+2)
 	LD	B,A
-	LD	DE,(XB)				; XC278 -> XB
-	LD	A,(XB+2)			; XC27A -> XB+2
+	LD	DE,(XB)
+	LD	A,(XB+2)
 	LD	C,A
 	ADD	HL,DE
 	ADC	A,B
-	LD	(XA3),HL			; XC26C -> XA3 
-	LD	(XA3+2),A			; XC26E -> XA3+2
-	LD	HL,(XC)				; XC27E -> XC
+	LD	(XA3),HL
+	LD	(XA3+2),A
+	LD	HL,(XC)
 	EX	DE,HL
-	LD	A,(XC+2)			; XC280 -> XC+2
+	LD	A,(XC+2)
 	ADD	HL,DE
 	ADC	A,C
-	LD	(XB),HL				; XC278 -> XB
-	LD	(XB+2),A			; XC27A -> XB+2
-	LD	HL,(YA3)			; XC26F -> YA3
-	LD	A,(YA3+2)			; XC271 -> YA3+2
+	LD	(XB),HL
+	LD	(XB+2),A
+	LD	HL,(YA3)
+	LD	A,(YA3+2)
 	LD	B,A
-	LD	DE,(YB)				; XC27B -> YB
-	LD	A,(YB+2)	 		; XC27D -> YB+2
+	LD	DE,(YB)
+	LD	A,(YB+2)
 	LD	C,A
 	ADD	HL,DE
 	ADC	A,B
-	LD	(YA3),HL			; XC26F -> YA3
-	LD	(YA3+2),A			; XC271 -> YA3+2
-	LD	HL,(YC)				; XC281 -> YC
+	LD	(YA3),HL
+	LD	(YA3+2),A
+	LD	HL,(YC)
 	EX	DE,HL
-	LD	A,(YC+2)			; XC283 -> YC+2
+	LD	A,(YC+2)
 	ADD	HL,DE
 	ADC	A,C
-	LD	(YB),HL				; XC27B -> YB
-	LD	(YB+2),A	 		; XC27D -> YB+2
-	LD	BC,04h 				;X0004
+	LD	(YB),HL
+	LD	(YB+2),A
+	LD	BC,04h
 	ADD	IY,BC
 	POP	BC
 	DEC	C
-	JP	NZ,sC0F6			; XC0F6 -> sC0F6
-	LD	HL,WORK				; XC28C -> WORK
+	JP	NZ,sC0F6
+	LD	HL,WORK
 	LD	B,10H
 sC1BE:
 	PUSH	BC
-	LD	DE,X1				; XC228 -> X1
+	LD	DE,X1
 	LDI
 	LDI
 	LDI
@@ -2750,14 +2692,11 @@ sC1BE:
 	LDI
 	LDI
 	LDI
-	CALL	CLIPLINE		; XB706 -> CLIPLINE
+	CALL	CLIPLINE
 	POP	HL
 	POP	BC
 	DJNZ	sC1BE
 	RET
-;
-;	 org (START+)
-;
 DUMMY:		ds	025h
 POINTER:	dw	0
 PDATA:		db	0
@@ -2832,8 +2771,6 @@ LINE_BUF:	ds 512
 
 MAGIC_END	EQU	(LINE_BUF+512)
 
-;
-;
 ; @name CALLMAGIC
 ; @calls MAGICBASE,CALL
 ; @lib MAGIC
