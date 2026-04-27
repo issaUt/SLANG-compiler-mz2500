@@ -1,6 +1,19 @@
 # SLANG-compiler
 SLANG Compiler (Z80) 0.22.0
 
+# この fork について
+
+このリポジトリは、SLANG クロスコンパイラ本家から fork した、SHARP MZ-2500 対応検証用の作業リポジトリです。
+
+現状、MZ-2500 用 MAGIC 対応については、主に以下の 2 ファイルを追加することで概ね対応できる見込みです。
+
+- `runtime/env/sosmz2500.env`
+- `runtime/libmz2500_magic.asm`
+
+ただし、MZ-2500 用 MAGIC ライブラリについては原作者・権利関係の確認がまだ完了していないため、現時点では upstream への Pull Request や正式公開を保留しています。
+
+確認が取れ次第、内容を整理したうえで本家リポジトリへの Pull Request を検討します。
+
 # 概要
 
 これは主に国産8bit PCで使われたOS「S-OS」オリジナルの構造型コンパイラ言語「SLANG」のクロスコンパイラです。
